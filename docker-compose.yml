@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  # ── Qdrant vector database ──
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"      # REST API
+      - "6334:6334"      # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+    restart: unless-stopped
+
+  # ── Recommender FastAPI server ──
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+    volumes:
+      # Mount processed data & model checkpoints so we don't bake them in
+      - ./artifacts:/app/artifacts
+      - ./checkpoints:/app/checkpoints
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:

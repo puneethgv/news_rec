@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data and Artifacts (to prevent large file pushes)
+artifacts/
+*.zip
+*.parquet
+*.pt
+
+# Model checkpoints
+checkpoints/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs and databases
+*.log
+qdrant_recsys_storage/
